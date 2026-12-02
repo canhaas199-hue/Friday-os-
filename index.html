@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050102">
+<title>FRIDAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#ff1a2e; --red-d:#8a0a17; --red-g:rgba(255,26,46,.55);
+    --bg:#050102; --txt:#f4eaea; --dim:#a98a8e;
+    --mono:"Share Tech Mono",ui-monospace,Menlo,Consolas,monospace;
+    --head:"Orbitron","Eurostile",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;background:var(--bg);color:var(--txt);overflow:hidden;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  body{position:fixed;inset:0;display:flex;flex-direction:column;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+  /* ---------- Hintergrund ---------- */
+  .bg{position:absolute;inset:0;z-index:0;overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 38%,rgba(255,20,40,.22),transparent 70%),
+      radial-gradient(ellipse 120% 60% at 50% 100%,rgba(120,0,15,.45),transparent 70%),
+      var(--bg)}
+  .floor{position:absolute;left:-60%;width:220%;bottom:-4%;height:40%;
+    background:
+      linear-gradient(var(--red) 1px,transparent 1px) 0 0/100% 46px,
+      linear-gradient(90deg,var(--red) 1px,transparent 1px) 0 0/64px 100%;
+    opacity:.32;transform:perspective(420px) rotateX(68deg);transform-origin:50% 100%;
+    animation:floor 2.4s linear infinite;
+    -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 92%);mask-image:linear-gradient(to top,#000 10%,transparent 92%)}
+  @keyframes floor{to{background-position:0 46px,0 0}}
+  .horizon{position:absolute;left:0;right:0;bottom:30%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);
+    box-shadow:0 0 26px 6px var(--red-g);opacity:.55}
+  .scan{position:absolute;inset:0;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,.0) 0 2px,rgba(0,0,0,.22) 3px);mix-blend-mode:multiply}
+  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.75))}
+
+  /* ---------- Header ---------- */
+  header{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;padding:16px 18px 0}
+  .brand{font-family:var(--head);font-weight:900;font-size:13px;letter-spacing:.38em;color:#fff}
+  .brand small{display:block;margin-top:5px;font-family:var(--mono);font-weight:400;font-size:8.5px;letter-spacing:.28em;color:var(--red);opacity:.85}
+  .stat{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:var(--dim);text-align:right;line-height:1.7}
+  .stat i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#2cff7a;box-shadow:0 0 8px #2cff7a;margin-right:6px;vertical-align:middle}
+  .stat.busy i{background:var(--red);box-shadow:0 0 10px var(--red);animation:blink .5s infinite alternate}
+  @keyframes blink{to{opacity:.25}}
+
+  /* ---------- Orb ---------- */
+  .stage{position:relative;z-index:3;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    height:56dvh;transition:height .7s cubic-bezier(.2,.8,.2,1)}
+  .orb{position:relative;width:min(74vw,330px);aspect-ratio:1;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .orb svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .glow{filter:drop-shadow(0 0 7px var(--red)) drop-shadow(0 0 18px var(--red-g))}
+  .r1{transform-origin:150px 150px;animation:spin 38s linear infinite}
+  .r2{transform-origin:150px 150px;animation:spin 14s linear infinite reverse}
+  .r3{transform-origin:150px 150px;animation:spin 6s linear infinite}
+  .r4{transform-origin:150px 150px;animation:spin 22s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .core{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--head);font-weight:900;letter-spacing:.14em;font-size:clamp(15px,4.6vw,22px);color:#fff;
+    text-shadow:0 0 10px #fff,0 0 22px var(--red),0 0 44px var(--red);padding-left:.14em}
+  .orb.think .r2{animation-duration:2.6s}.orb.think .r3{animation-duration:1.1s}.orb.think .r4{animation-duration:3.8s}
+  .orb.think .pulse{animation:pulse .9s ease-in-out infinite}
+  .pulse{transform-origin:150px 150px;animation:pulse 4s ease-in-out infinite}
+  @keyframes pulse{50%{transform:scale(1.06);opacity:.6}}
+  .hint{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--red);text-align:center;
+    transition:opacity .4s,height .5s,margin .5s;height:16px}
+  .hint.dots::after{content:"";animation:dots 1.2s steps(4) infinite}
+  @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+
+  body.chat .stage{height:118px}
+  body.chat .orb{width:92px}
+  body.chat .core{font-size:9px;letter-spacing:.1em}
+  body.chat .hint{opacity:0;height:0;margin:0}
+  body.chat .horizon{bottom:calc(100% - 175px);opacity:.25}
+
+  /* ---------- Chat-Log ---------- */
+  #log{position:relative;z-index:4;flex:1;overflow-y:auto;padding:6px 16px 14px;display:none;flex-direction:column;gap:14px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
+  #log::-webkit-scrollbar{display:none}
+  body.chat #log{display:flex}
+  .msg{max-width:92%;font-size:15.5px;line-height:1.55;animation:in .35s ease-out}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}}
+  .msg .who{font-family:var(--mono);font-size:9px;letter-spacing:.28em;color:var(--red);margin-bottom:5px;opacity:.9}
+  .msg.user{align-self:flex-end}
+  .msg.user .bub{padding:10px 14px;border:1px solid rgba(255,26,46,.55);border-radius:14px 14px 3px 14px;
+    background:rgba(255,26,46,.09);box-shadow:0 0 18px rgba(255,26,46,.12) inset}
+  .msg.user .who{text-align:right}
+  .msg.ai .bub{padding:2px 0 2px 14px;border-left:2px solid var(--red);box-shadow:-8px 0 18px -10px var(--red-g)}
+  .bub p{margin:0 0 .65em}.bub p:last-child{margin-bottom:0}
+  .bub ul{margin:.2em 0 .65em 1.15em}.bub li{margin:.2em 0}.bub li::marker{color:var(--red)}
+  .bub strong{color:#fff;font-weight:700}
+  .bub code{font-family:var(--mono);font-size:.9em;background:rgba(255,26,46,.14);padding:1px 5px;border-radius:4px}
+  .bub pre{font-family:var(--mono);font-size:12.5px;background:rgba(0,0,0,.55);border:1px solid rgba(255,26,46,.3);
+    padding:10px 12px;border-radius:8px;overflow-x:auto;margin:.4em 0 .7em}
+  .bub pre code{background:none;padding:0}
+  .bub h4{font-family:var(--head);font-size:12px;letter-spacing:.14em;color:#fff;margin:.9em 0 .35em}
+  .bub a{color:#ff6b78}
+  .cursor::after{content:"▍";color:var(--red);margin-left:2px;animation:blink .6s infinite alternate}
+  .src{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0 14px}
+  .src a{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim);text-decoration:none;
+    border:1px solid rgba(255,26,46,.35);border-radius:999px;padding:4px 10px;background:rgba(255,26,46,.05);
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .src a:active{color:#fff;border-color:var(--red)}
+  .src b{font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.25em;color:var(--red);width:100%}
+
+  /* ---------- Eingabe ---------- */
+  .dock{position:relative;z-index:6;padding:8px 14px 14px}
+  .bar{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 18px;border-radius:999px;
+    background:rgba(18,4,6,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,26,46,.5);box-shadow:0 0 24px rgba(255,26,46,.18),0 0 0 1px rgba(0,0,0,.6) inset;transition:box-shadow .3s}
+  .bar:focus-within{box-shadow:0 0 34px rgba(255,26,46,.4),0 0 0 1px rgba(0,0,0,.6) inset}
+  #inp{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:16px;font-family:inherit;padding:10px 0}
+  #inp::placeholder{color:#7d5a5f}
+  #send{flex:0 0 auto;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;color:#fff;
+    background:radial-gradient(circle at 35% 30%,#ff4655,var(--red-d));box-shadow:0 0 16px var(--red-g);
+    display:flex;align-items:center;justify-content:center;transition:transform .15s,opacity .2s}
+  #send:active{transform:scale(.92)}#send:disabled{opacity:.35}
+  .foot{margin-top:9px;text-align:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;color:#6b4a4f}
+
+  /* ---------- Zugangscode ---------- */
+  #gate{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(3,0,1,.92);padding:24px}
+  #gate.on{display:flex}
+  .gbox{width:100%;max-width:340px;text-align:center}
+  .gbox h2{font-family:var(--head);font-size:14px;letter-spacing:.35em;margin-bottom:6px}
+  .gbox p{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--red);margin-bottom:20px}
+  .gbox input{width:100%;text-align:center;letter-spacing:.3em;padding:14px;border-radius:999px;border:1px solid var(--red);
+    background:rgba(255,26,46,.07);color:#fff;font-size:16px;outline:0;box-shadow:0 0 22px rgba(255,26,46,.25)}
+  .gbox button{margin-top:14px;width:100%;padding:13px;border-radius:999px;border:0;background:var(--red-d);color:#fff;
+    font-family:var(--head);letter-spacing:.25em;font-size:11px;box-shadow:0 0 18px var(--red-g)}
+  .gbox .err{margin-top:12px;color:#ff6b78;font-size:12px;min-height:16px}
+</style>
+</head>
+<body>
+
+<div class="bg"><div class="floor"></div><div class="horizon"></div><div class="scan"></div><div class="vig"></div></div>
+
+<header>
+  <div class="brand">FRIDAY<small>PERSONAL AI SYSTEM</small></div>
+  <div class="stat" id="stat"><i></i>ONLINE<br><span id="clock">--:--</span></div>
+</header>
+
+<div class="stage">
+  <div class="orb" id="orb">
+    <svg viewBox="0 0 300 300" class="glow">
+      <g class="pulse">
+        <circle cx="150" cy="150" r="104" fill="none" stroke="#ff1a2e" stroke-width="2.4" opacity=".95"/>
+        <circle cx="150" cy="150" r="104" fill="rgba(255,26,46,.05)" stroke="none"/>
+      </g>
+      <g class="r1">
+        <circle cx="150" cy="150" r="144" fill="none" stroke="#ff1a2e" stroke-width="1" stroke-dasharray="2 7" opacity=".7"/>
+        <circle cx="150" cy="6" r="3.4" fill="#ff4655"/>
+      </g>
+      <g class="r2">
+        <circle cx="150" cy="150" r="126" fill="none" stroke="#ff1a2e" stroke-width="2.2" stroke-dasharray="70 40 12 40 110 60" opacity=".85"/>
+      </g>
+      <g class="r3">
+        <circle cx="150" cy="150" r="114" fill="none" stroke="#ff5a68" stroke-width="1.4" stroke-dasharray="26 300" stroke-linecap="round"/>
+        <circle cx="264" cy="150" r="3" fill="#fff"/>
+      </g>
+      <g class="r4">
+        <circle cx="150" cy="150" r="88" fill="none" stroke="#ff1a2e" stroke-width="1" stroke-dasharray="4 5" opacity=".6"/>
+        <circle cx="150" cy="62" r="2.4" fill="#ff4655"/>
+      </g>
+    </svg>
+    <div class="core">FRIDAY</div>
+  </div>
+  <div class="hint" id="hint">FRAG MICH ETWAS</div>
+</div>
+
+<div id="log"></div>
+
+<div class="dock">
+  <div class="bar">
+    <input id="inp" type="text" placeholder="Frag Friday etwas …" autocomplete="off" autocapitalize="sentences" enterkeyhint="send">
+    <button id="send" aria-label="Senden" disabled>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </div>
+  <div class="foot">FRIDAY · LIVE WEB-ZUGRIFF</div>
+</div>
+
+<div id="gate">
+  <div class="gbox">
+    <h2>FRIDAY</h2>
+    <p id="gtitle">ZUGANGSCODE ERFORDERLICH</p>
+    <input id="gcode" type="password" spellcheck="false" autocapitalize="off" placeholder="••••••" autocomplete="off">
+    <button id="gbtn">ENTSPERREN</button>
+    <div class="err" id="gerr"></div>
+    <div id="gnote" style="margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#6b4a4f"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const log = $("#log"), inp = $("#inp"), send = $("#send"), orb = $("#orb"),
+        hint = $("#hint"), stat = $("#stat"), gate = $("#gate");
+  const history = [];
+  let busy = false, pending = "", gateKind = "code";
+  const store = { get(k){ try{return localStorage.getItem(k)||""}catch{return ""} }, set(k,v){ try{localStorage.setItem(k,v)}catch{} } };
+
+  // Uhr
+  const tick = () => { $("#clock").textContent = new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"}); };
+  tick(); setInterval(tick, 20000);
+
+  // Mini-Markdown
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const inline = (s) => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  function md(text){
+    const out = []; let list = false, code = false, buf = [];
+    const closeList = () => { if(list){ out.push("</ul>"); list = false; } };
+    for(const line of text.split("\n")){
+      if(line.trim().startsWith("```")){
+        if(code){ out.push("<pre><code>"+esc(buf.join("\n"))+"</code></pre>"); buf = []; code = false; }
+        else { closeList(); code = true; }
+        continue;
+      }
+      if(code){ buf.push(line); continue; }
+      const li = line.match(/^\s*[-*•]\s+(.*)/) || line.match(/^\s*\d+[.)]\s+(.*)/);
+      if(li){ if(!list){ out.push("<ul>"); list = true; } out.push("<li>"+inline(li[1])+"</li>"); continue; }
+      closeList();
+      const h = line.match(/^#{1,4}\s+(.*)/);
+      if(h){ out.push("<h4>"+inline(h[1])+"</h4>"); continue; }
+      if(line.trim()==="") continue;
+      out.push("<p>"+inline(line)+"</p>");
+    }
+    closeList();
+    if(code) out.push("<pre><code>"+esc(buf.join("\n"))+"</code></pre>");
+    return out.join("");
+  }
+
+  function addMsg(role, html){
+    const el = document.createElement("div");
+    el.className = "msg " + role;
+    el.innerHTML = '<div class="who">'+(role==="user"?"DU":"FRIDAY")+'</div><div class="bub">'+html+"</div>";
+    log.appendChild(el); scroll();
+    return el;
+  }
+  const scroll = () => { log.scrollTop = log.scrollHeight; };
+  const setBusy = (b) => {
+    busy = b; orb.classList.toggle("think", b); stat.classList.toggle("busy", b);
+    stat.innerHTML = '<i></i>' + (b ? "DENKT" : "ONLINE") + '<br><span id="clock"></span>'; tick();
+    send.disabled = b || !inp.value.trim();
+  };
+
+  // ---------- Verbindung: erst eigener Server (/api/chat), sonst direkt zu xAI ----------
+  let mode = ""; // "server" | "direct"
+  const SYSTEM = () => {
+    const today = new Date().toLocaleDateString("de-DE",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+    return "Du bist FRIDAY, ein persönlicher KI-Assistent. Heute ist " + today + ". " +
+      "Antworte standardmäßig auf Deutsch (oder in der Sprache des Nutzers), klar, präzise und freundlich-cool. " +
+      "Nutze die Websuche, sobald es um aktuelle Ereignisse, Preise, Wetter, Sport, News oder Fakten geht, bei denen du nicht sicher bist. " +
+      "Halte Antworten kompakt und gut lesbar (kurze Absätze, bei Bedarf Stichpunkte). Erfinde nichts.";
+  };
+  const MODEL = "grok-4.7";
+
+  async function* chunks(){
+    if(mode !== "direct"){
+      let res = null;
+      try{
+        res = await fetch("/api/chat", { method:"POST",
+          headers:{ "Content-Type":"application/json", "x-access-code": store.get("friday_code") },
+          body: JSON.stringify({ messages: history }) });
+      }catch{ res = null; }
+      if(res && res.status === 401) throw { gate: "code" };
+      if(res && res.ok && res.body){
+        mode = "server";
+        const reader = res.body.getReader(), dec = new TextDecoder();
+        while(true){ const { done, value } = await reader.read(); if(done) break; yield dec.decode(value, { stream:true }); }
+        return;
+      }
+      if(res && res.status !== 404 && res.status !== 405) throw new Error((await res.text()) || ("Fehler " + res.status));
+      mode = "direct"; // kein Server vorhanden (z. B. Datei lokal geöffnet oder einfaches Hosting)
+    }
+    const key = store.get("friday_key");
+    if(!key) throw { gate: "key" };
+    const res = await fetch("https://api.x.ai/v1/responses", { method:"POST",
+      headers:{ "Content-Type":"application/json", Authorization:"Bearer " + key },
+      body: JSON.stringify({ model: MODEL,
+        input: [{ role:"system", content: SYSTEM() }, ...history.slice(-12)],
+        tools: [{ type:"web_search" }], stream: true }) });
+    if(res.status === 401 || res.status === 403){ store.set("friday_key",""); throw { gate: "key" }; }
+    if(!res.ok || !res.body) throw new Error("xAI-Fehler " + res.status + ": " + (await res.text()).slice(0,250));
+    const reader = res.body.getReader(), dec = new TextDecoder(), src = new Map();
+    const add = (a) => { if(a && a.type === "url_citation" && a.url && !src.has(a.url)) src.set(a.url, ""); };
+    let buf = "";
+    const parse = (rawEv) => {
+      const line = rawEv.split("\n").find((l) => l.startsWith("data:")); if(!line) return "";
+      const pl = line.slice(5).trim(); if(!pl || pl === "[DONE]") return "";
+      let j; try{ j = JSON.parse(pl); }catch{ return ""; }
+      if(j.type === "response.output_text.delta" && typeof j.delta === "string") return j.delta;
+      if(j.type === "response.output_text.annotation.added") add(j.annotation);
+      if(j.type === "response.completed" && j.response && j.response.output)
+        for(const o of j.response.output) for(const c of o.content || []) for(const a of c.annotations || []) add(a);
+      return "";
+    };
+    while(true){
+      const { done, value } = await reader.read(); if(done) break;
+      buf += dec.decode(value, { stream:true });
+      let i; while((i = buf.indexOf("\n\n")) !== -1){ const t = parse(buf.slice(0, i)); buf = buf.slice(i + 2); if(t) yield t; }
+    }
+    if(buf.trim()){ const t = parse(buf); if(t) yield t; }
+    if(src.size) yield "\u001e" + JSON.stringify([...src.keys()].slice(0, 8).map((url) => ({ url })));
+  }
+
+  function openGate(kind){
+    gateKind = kind;
+    $("#gtitle").textContent = kind === "key" ? "XAI-SCHLÜSSEL EINGEBEN" : "ZUGANGSCODE ERFORDERLICH";
+    $("#gcode").placeholder = kind === "key" ? "xai-…" : "••••••";
+    $("#gcode").style.letterSpacing = kind === "key" ? ".05em" : ".3em";
+    $("#gnote").textContent = kind === "key" ? "Wird nur auf diesem Gerät gespeichert." : "";
+    gate.classList.add("on"); $("#gcode").focus();
+  }
+
+  async function ask(text){
+    document.body.classList.add("chat");
+    const um = addMsg("user", esc(text).replace(/\n/g,"<br>"));
+    history.push({ role: "user", content: text });
+    const el = addMsg("ai", "");
+    const bub = el.querySelector(".bub"); bub.classList.add("cursor");
+    setBusy(true);
+
+    let full = "", sources = [];
+    try{
+      let raw = "";
+      for await (const chunk of chunks()){
+        raw += chunk;
+        const k = raw.indexOf("\u001e");
+        full = k === -1 ? raw : raw.slice(0, k);
+        bub.innerHTML = md(full);
+        const near = log.scrollHeight - log.scrollTop - log.clientHeight < 140;
+        if(near) scroll();
+      }
+      const i = raw.indexOf("\u001e");
+      if(i !== -1){ try{ sources = JSON.parse(raw.slice(i+1)); }catch{} }
+      if(!full.trim()) full = "Keine Antwort erhalten. Versuch es nochmal.";
+      bub.innerHTML = md(full);
+      history.push({ role: "assistant", content: full });
+    }catch(e){
+      if(e && e.gate){
+        pending = text; history.pop(); el.remove(); um.remove();
+        if(!history.length) document.body.classList.remove("chat");
+        openGate(e.gate); setBusy(false); return;
+      }
+      bub.innerHTML = '<p style="color:#ff6b78">⚠ ' + esc(String(e.message || e)).slice(0, 300) + "</p>";
+      history.pop();
+    }
+    bub.classList.remove("cursor");
+    if(sources.length){
+      const s = document.createElement("div"); s.className = "src";
+      s.innerHTML = "<b>QUELLEN</b>" + sources.map((x) => {
+        let host = x.url; try{ host = new URL(x.url).hostname.replace(/^www\./,""); }catch{}
+        return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(host)+"</a>";
+      }).join("");
+      el.appendChild(s);
+    }
+    setBusy(false); scroll(); inp.focus();
+  }
+
+  function submit(){
+    const t = inp.value.trim();
+    if(!t || busy) return;
+    inp.value = ""; send.disabled = true;
+    ask(t);
+  }
+  inp.addEventListener("input", () => { send.disabled = busy || !inp.value.trim(); });
+  inp.addEventListener("keydown", (e) => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); submit(); } });
+  send.addEventListener("click", submit);
+
+  // Zugangscode
+  function unlock(){
+    const v = $("#gcode").value.trim();
+    if(!v){ $("#gerr").textContent = "Code eingeben."; return; }
+    store.set(gateKind === "key" ? "friday_key" : "friday_code", v); $("#gerr").textContent = ""; gate.classList.remove("on");
+    if(pending){ const t = pending; pending = ""; ask(t); }
+  }
+  $("#gbtn").addEventListener("click", unlock);
+  $("#gcode").addEventListener("keydown", (e) => { if(e.key === "Enter") unlock(); });
+
+  // Hinweis mit animierten Punkten beim ersten Laden
+  hint.classList.add("dots");
+})();
+</script>
+</body>
+</html>
